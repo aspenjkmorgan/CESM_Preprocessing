@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "pp.py", line 23, in <module>
+    dppf.get_matched_warming(local=False)
+  File "/scratch/c837215786/Active/Daily/Preprocessing/dppf.py", line 108, in get_matched_warming
+    if reg:
+NameError: name 'reg' is not defined

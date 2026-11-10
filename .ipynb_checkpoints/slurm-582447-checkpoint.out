@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/backends/file_manager.py", line 209, in _acquire_with_cache_info
+    file = self._cache[self._key]
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/backends/lru_cache.py", line 55, in __getitem__
+    value = self._cache[key]
+KeyError: [<class 'netCDF4._netCDF4.Dataset'>, ('/rugenstein-analysis/C837215786/CESM_Extreme_Heat/Daily/Ab2x/T/T_1000.nc',), 'r', (('clobber', True), ('diskless', False), ('format', 'NETCDF4'), ('persist', False)), 'f02d7c76-24f1-4108-b424-407b8bff7300']
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "pp.py", line 23, in <module>
+    dppf.get_matched_time(local=False)
+  File "/scratch/c837215786/Active/Daily/Preprocessing/dppf.py", line 157, in get_matched_time
+    ab2x = xr.open_dataarray(f'/rugenstein-analysis/C837215786/CESM_Extreme_Heat/Daily/Ab2x/T/T_1000.nc')[-500*365:]
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/backends/api.py", line 700, in open_dataarray
+    dataset = open_dataset(
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/backends/api.py", line 539, in open_dataset
+    backend_ds = backend.open_dataset(
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/backends/netCDF4_.py", line 572, in open_dataset
+    store = NetCDF4DataStore.open(
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/backends/netCDF4_.py", line 376, in open
+    return cls(manager, group=group, mode=mode, lock=lock, autoclose=autoclose)
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/backends/netCDF4_.py", line 323, in __init__
+    self.format = self.ds.data_model
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/backends/netCDF4_.py", line 385, in ds
+    return self._acquire()
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/backends/netCDF4_.py", line 379, in _acquire
+    with self._manager.acquire_context(needs_lock) as root:
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/contextlib.py", line 113, in __enter__
+    return next(self.gen)
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/backends/file_manager.py", line 197, in acquire_context
+    file, cached = self._acquire_with_cache_info(needs_lock)
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/backends/file_manager.py", line 215, in _acquire_with_cache_info
+    file = self._opener(*self._args, **kwargs)
+  File "src/netCDF4/_netCDF4.pyx", line 2463, in netCDF4._netCDF4.Dataset.__init__
+  File "src/netCDF4/_netCDF4.pyx", line 2026, in netCDF4._netCDF4._ensure_nc_success
+FileNotFoundError: [Errno 2] No such file or directory: b'/rugenstein-analysis/C837215786/CESM_Extreme_Heat/Daily/Ab2x/T/T_1000.nc'

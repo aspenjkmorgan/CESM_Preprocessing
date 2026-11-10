@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "pp.py", line 1, in <module>
+    import dppf
+  File "/scratch/c837215786/Active/Daily/Preprocessing/dppf.py", line 150
+    Tpp = xr.concat(detrended_subs, dim'time')
+                                       ^
+SyntaxError: invalid syntax

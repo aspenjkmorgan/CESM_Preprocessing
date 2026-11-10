@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "pp.py", line 2, in <module>
+    import dppf_era5
+  File "/scratch/c837215786/Active/Daily/Preprocessing/dppf_era5.py", line 28
+    def __get_linear_trend(data):
+    ^
+SyntaxError: invalid syntax

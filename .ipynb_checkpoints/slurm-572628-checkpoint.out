@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "pp.py", line 29, in <module>
+    dppf.get_matched_warming(local=False)
+  File "/scratch/c837215786/Active/Daily/Preprocessing/dppf.py", line 136, in get_matched_warming
+    Tpp_detrended = get_anomalies(onepct_sub_detrended)
+TypeError: get_anomalies() missing 1 required positional argument: 'climate'

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "pp.py", line 23, in <module>
+    dppf.get_test()
+  File "/scratch/c837215786/Active/Daily/Preprocessing/dppf.py", line 189, in get_test
+    onepct_sub = onepct.sel(time=(onepct.time.dt.year >= best_start_year[i]) & (onepct.time.dt.year < best_start_year[i] + 50))
+IndexError: invalid index to scalar variable.

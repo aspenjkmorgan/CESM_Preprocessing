@@ -1,22 +1,31 @@
 import dppf
+import dppf_era5
 import xarray as xr
 import sys
 
-# # DONT DELETE THESE PATHS!
-# PIC_pp = '/rugenstein-archive/mariarug/model_output/cesm104/b.e104.B_1850_CN.f19_g16.control-im64.340/archive/atm/hist/b.e104.B_1850_CN.f19_g16.control-im64.340.cam2.h1.'
-# abrupt2x_pp = '/rugenstein-archive/mariarug/model_output/cesm104/b.e104.B_1850_CN.f19_g16.2xCO2.420/archive/atm/hist/b.e104.B_1850_CN.f19_g16.2xCO2.420.cam2.h1.'
-# abrupt8x_pp = '/rugenstein-archive/mariarug/model_output/cesm104/b.e104.B_1850_CN.f19_g16.8xCO2.420/atm/hist/b.e104.B_1850_CN.f19_g16.8xCO2.420.cam2.h1.'
-# abrupt4x_pp = '/rugenstein-archive/mariarug/model_output/cesm104/b.e104.B_1850_CN.f19_g16.4xCO2/b.e104.B_1850_CN.f19_g16.4xCO2.420/atm/hist/b.e104.B_1850_CN.f19_g16.4xCO2.420.cam2.h1.'
-# num = 425
-# oneper_pp = f'/rugenstein-archive/mariarug/model_output/cesm104/1pcts/b.e104.B_1850_CN.f19_g16.1perCO2.{num}/archive/atm/hist/b.e104.B_1850_CN.f19_g16.1perCO2.{num}.cam2.h1.'
-# # ---------------------------
+# window = 61
+# per_names = ['1980_2003', '2003_2026']
+# climate = xr.open_dataarray('/scratch/c837215786/Data/Daily/ERA5/Detrended/Climate/climate_1980_2003.nc')
+# for i, per in enumerate(per_names):
+#     # detrend annually
+#     T = xr.open_dataarray(f'/scratch/c837215786/Data/Daily/ERA5/T/T_{per}.nc')
+#     T_detrended = dppf_era5.detrend(T)
+#     T_detrended.to_netcdf(f'/scratch/c837215786/Data/Daily/ERA5/Detrended/T_{per}.nc')
 
-ex = '1pct'
-year = sys.argv[1]
-var = "T"
-window = 121
-data = xr.open_dataarray(f'/scratch/c837215786/Data/Daily/{ex}/{var}/{var}_{year}.nc')
-sub = data.sel(time=(data.time.dt.year >= int(year)))
-subd = dppf.linear_detrend_by_doy(sub, window)
-subd.to_netcdf(f'/scratch/c837215786/Data/Daily/{ex}/Detrended/{var}/{var}_{year}_doy_{window}.nc')
+#     # get anomalies
+#     Tpp = dppf_era5.get_anomalies(T_detrended, climate)
+#     Tpp.to_netcdf(f'/scratch/c837215786/Data/Daily/ERA5/Detrended/Tpp/Tpp_{per_names[i]}.nc')
+    
+#     # detrend by doy
+#     T_doy_detrended = dppf_era5.linear_detrend_by_doy(T, window)
+#     T_doy_detrended.to_netcdf(f'/scratch/c837215786/Data/Daily/ERA5/Detrended/T/T_{per_names[i]}_doy_{window}.nc')
+    
+#     # get anomalies
+#     Tpp_doy = dppf_era5.get_anomalies(T_doy_detrended, climate)
+#     Tpp_doy.to_netcdf(f'/scratch/c837215786/Data/Daily/ERA5/Detrended/Tpp/Tpp_{per_names[i]}_doy_{window}.nc')
+    
+#     if per == '2003_2026':
+#         cli2 = dppf_era5.get_detrended_climate(T)
+#         cli2.to_netcdf(f'/scratch/c837215786/Data/Daily/ERA5/Detrended/Climate/climate_{per}.nc')
+dppf.get_1pct_years(local=True)     
 print('Done')

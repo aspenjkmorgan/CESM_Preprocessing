@@ -1,0 +1,17 @@
+400
+Traceback (most recent call last):
+  File "pp.py", line 23, in <module>
+    dppf.get_matched_warming(local=False)
+  File "/scratch/c837215786/Active/Daily/Preprocessing/dppf.py", line 139, in get_matched_warming
+    Tpp_detrended['time'] = dt
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/core/dataarray.py", line 822, in __setitem__
+    self.coords[key] = value
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/core/coordinates.py", line 32, in __setitem__
+    self.update({key: value})
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/core/coordinates.py", line 165, in update
+    self._update_coords(coords, indexes)
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/core/coordinates.py", line 377, in _update_coords
+    dims = calculate_dimensions(coords_plus_data)
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/core/variable.py", line 3208, in calculate_dimensions
+    raise ValueError(
+ValueError: conflicting sizes for dimension 'time': length 18249 on 'dayofyear' and length 18250 on {'time': 'time', 'lat': 'lat', 'lon': 'lon'}

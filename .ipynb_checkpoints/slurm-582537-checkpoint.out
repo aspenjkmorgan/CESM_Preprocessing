@@ -1,0 +1,35 @@
+Traceback (most recent call last):
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/backends/file_manager.py", line 209, in _acquire_with_cache_info
+    file = self._cache[self._key]
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/backends/lru_cache.py", line 55, in __getitem__
+    value = self._cache[key]
+KeyError: [<class 'netCDF4._netCDF4.Dataset'>, ('/scratch/c837215786/Data/Daily/1pct/Detrended/Tpp/Tpp_500_best2.nc',), 'a', (('clobber', True), ('diskless', False), ('format', 'NETCDF4'), ('persist', False)), 'e61dcbb0-7ccc-4906-a2aa-954c3c5436f8']
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "pp.py", line 23, in <module>
+    dppf.get_test()
+  File "/scratch/c837215786/Active/Daily/Preprocessing/dppf.py", line 207, in get_test
+    Tpp.to_netcdf(f'/scratch/c837215786/Data/Daily/1pct/Detrended/Tpp/Tpp_500_best2.nc')
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/core/dataarray.py", line 3954, in to_netcdf
+    return to_netcdf(  # type: ignore  # mypy cannot resolve the overloads:(
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/backends/api.py", line 1213, in to_netcdf
+    store = store_open(target, mode, format, group, **kwargs)
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/backends/netCDF4_.py", line 376, in open
+    return cls(manager, group=group, mode=mode, lock=lock, autoclose=autoclose)
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/backends/netCDF4_.py", line 323, in __init__
+    self.format = self.ds.data_model
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/backends/netCDF4_.py", line 385, in ds
+    return self._acquire()
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/backends/netCDF4_.py", line 379, in _acquire
+    with self._manager.acquire_context(needs_lock) as root:
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/contextlib.py", line 113, in __enter__
+    return next(self.gen)
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/backends/file_manager.py", line 197, in acquire_context
+    file, cached = self._acquire_with_cache_info(needs_lock)
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/backends/file_manager.py", line 215, in _acquire_with_cache_info
+    file = self._opener(*self._args, **kwargs)
+  File "src/netCDF4/_netCDF4.pyx", line 2463, in netCDF4._netCDF4.Dataset.__init__
+  File "src/netCDF4/_netCDF4.pyx", line 2026, in netCDF4._netCDF4._ensure_nc_success
+PermissionError: [Errno 13] Permission denied: b'/scratch/c837215786/Data/Daily/1pct/Detrended/Tpp/Tpp_500_best2.nc'

@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/core/common.py", line 215, in _get_axis_num
+    return self.dims.index(dim)
+ValueError: tuple.index(x): x not in tuple
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "pp.py", line 23, in <module>
+    dppf.get_matched_warming(local=False)
+  File "/scratch/c837215786/Active/Daily/Preprocessing/dppf.py", line 111, in get_matched_warming
+    ab2x_spat_time_mean = ab2x_spat_mean.mean(dim='time')
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/core/_aggregations.py", line 1662, in mean
+    return self.reduce(
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/core/dataarray.py", line 3657, in reduce
+    var = self.variable.reduce(func, dim, axis, keep_attrs, keepdims, **kwargs)
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/core/variable.py", line 1936, in reduce
+    axis = self.get_axis_num(dim)
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/core/common.py", line 211, in get_axis_num
+    return self._get_axis_num(dim)
+  File "/scratch/c837215786/anaconda_environments/basic_gs/lib/python3.8/site-packages/xarray/core/common.py", line 217, in _get_axis_num
+    raise ValueError(f"{dim!r} not found in array dimensions {self.dims!r}")
+ValueError: 'time' not found in array dimensions ('year',)

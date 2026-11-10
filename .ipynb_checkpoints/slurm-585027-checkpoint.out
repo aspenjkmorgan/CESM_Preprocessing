@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "pp.py", line 15, in <module>
+    dppf_era5.regrid_and_save()
+  File "/scratch/c837215786/Active/Daily/Preprocessing/dppf_era5.py", line 18, in regrid_and_save
+    regridder = xe.Regridder(T, ex_grid, "bilinear")
+NameError: name 'xe' is not defined
